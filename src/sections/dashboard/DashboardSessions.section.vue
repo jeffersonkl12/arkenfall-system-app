@@ -26,23 +26,23 @@ import { Skeleton } from '@components/ui/skeleton'
 import { TypographySubtitle, TypographyText, TypographyTitle } from '@components/ui/typography'
 import { useSessions } from '@composables/sessions.composable'
 import { MoreHorizontal } from '@lucide/vue'
-import type { CampaignSession, NewSessionData } from '@typings/session.types'
+import type { NewSessionData, Session } from '@typings/session.types'
 import { ref } from 'vue'
 import { toast } from 'vue-sonner'
 
 const { deleteSession, hasLoadError, isLoading, loadSessions, sessions, updateSession } =
   useSessions()
-const selectedSession = ref<CampaignSession>()
+const selectedSession = ref<Session>()
 const isEditOpen = ref(false)
 const isDeleteOpen = ref(false)
 const isSaving = ref(false)
 
-function openEdit(session: CampaignSession): void {
+function openEdit(session: Session): void {
   selectedSession.value = session
   isEditOpen.value = true
 }
 
-function openDelete(session: CampaignSession): void {
+function openDelete(session: Session): void {
   selectedSession.value = session
   isDeleteOpen.value = true
 }
@@ -81,7 +81,7 @@ async function confirmDelete(): Promise<void> {
     await deleteSession(session.id)
     isDeleteOpen.value = false
     toast.success('Sessão excluída', {
-      description: `${session.title} foi removida da campanha.`,
+      description: `${session.title} foi removida.`,
     })
   } catch {
     toast.error('Não foi possível excluir a sessão.', {
@@ -97,7 +97,7 @@ async function confirmDelete(): Promise<void> {
       <Badge variant="outline" class="w-fit border-accent/30 bg-accent/10 text-accent-foreground">
         Linha do tempo
       </Badge>
-      <TypographyTitle as="h1" size="xl">Sessões da campanha</TypographyTitle>
+      <TypographyTitle as="h1" size="xl">Sessões</TypographyTitle>
       <TypographySubtitle size="lg">
         Consulte a sessão atual e o histórico de tudo o que já aconteceu na mesa.
       </TypographySubtitle>
@@ -159,7 +159,7 @@ async function confirmDelete(): Promise<void> {
       <EmptyHeader>
         <EmptyTitle>Nenhuma sessão registrada</EmptyTitle>
         <EmptyDescription>
-          Crie uma nova sessão para começar a organizar a campanha.
+          Crie uma nova sessão para começar a organizar o histórico.
         </EmptyDescription>
       </EmptyHeader>
     </Empty>
@@ -178,8 +178,7 @@ async function confirmDelete(): Promise<void> {
           <AlertDialogTitle>Excluir sessão?</AlertDialogTitle>
           <AlertDialogDescription>
             Esta ação removerá a sessão
-            <strong>{{ selectedSession?.title }}</strong>
-            da campanha. Ela não poderá ser recuperada.
+            <strong>{{ selectedSession?.title }}</strong>. Ela não poderá ser recuperada.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

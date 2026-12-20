@@ -31,6 +31,7 @@ import { Textarea } from '@components/ui/textarea'
 import { TypographySubtitle, TypographyText, TypographyTitle } from '@components/ui/typography'
 import { useCharacters } from '@composables/characters.composable'
 import { useInventory } from '@composables/inventory.composable'
+import { CHARACTER_RACES, DEFAULT_CHARACTER_RACE } from '@constants/character.constants'
 import { DEFAULT_CHARACTER_MAX_HP, playerSheetTabs } from '@constants/dashboard.constants'
 import { INVENTORY_MAX_SLOTS } from '@constants/inventory.constants'
 import {
@@ -74,7 +75,6 @@ const newTrait = ref('')
 interface CharacterForm {
   name: string
   playerName: string
-  people: string
   homeland: string
   age: string
   heritage: string
@@ -107,10 +107,9 @@ async function saveCurrentCharacter(): Promise<void> {
 const characterForm = reactive<CharacterForm>({
   name: '',
   playerName: '',
-  people: '',
   homeland: '',
   age: '',
-  heritage: 'Human',
+  heritage: DEFAULT_CHARACTER_RACE,
   baseHp: 8,
   imageUrl: '',
 })
@@ -118,10 +117,9 @@ const characterForm = reactive<CharacterForm>({
 function resetCharacterForm(): void {
   characterForm.name = ''
   characterForm.playerName = ''
-  characterForm.people = ''
   characterForm.homeland = ''
   characterForm.age = ''
-  characterForm.heritage = 'Human'
+  characterForm.heritage = DEFAULT_CHARACTER_RACE
   characterForm.baseHp = 8
   characterForm.imageUrl = ''
 }
@@ -130,7 +128,6 @@ async function submitCharacter(): Promise<void> {
   if (
     !characterForm.name.trim() ||
     !characterForm.playerName.trim() ||
-    !characterForm.people.trim() ||
     !characterForm.homeland.trim() ||
     !characterForm.age.trim()
   ) {
@@ -145,7 +142,6 @@ async function submitCharacter(): Promise<void> {
     await addCharacter({
       name: characterForm.name.trim(),
       playerName: characterForm.playerName.trim(),
-      people: characterForm.people.trim(),
       homeland: characterForm.homeland.trim(),
       age: characterForm.age.trim(),
       heritage: characterForm.heritage,
@@ -162,17 +158,6 @@ async function submitCharacter(): Promise<void> {
   } finally {
     isSaving.value = false
   }
-}
-
-function formatHeritage(heritage: string): string {
-  const labels: Record<string, string> = {
-    Human: 'Humano',
-    Fey: 'Feérico',
-    Dwarf: 'Anão',
-    Goblin: 'Goblin',
-  }
-
-  return labels[heritage] ?? heritage
 }
 </script>
 
@@ -227,15 +212,6 @@ function formatHeritage(heritage: string): string {
             </FieldGroup>
             <FieldGroup class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field>
-                <FieldLabel for="character-people">Povo</FieldLabel>
-                <Input
-                  id="character-people"
-                  v-model="characterForm.people"
-                  required
-                  placeholder="Humano tocado pelo povo feérico"
-                />
-              </Field>
-              <Field>
                 <FieldLabel for="character-homeland">Pátria</FieldLabel>
                 <Input
                   id="character-homeland"
@@ -251,17 +227,16 @@ function formatHeritage(heritage: string): string {
                 <Input id="character-age" v-model="characterForm.age" required placeholder="28" />
               </Field>
               <Field>
-                <FieldLabel for="character-heritage">Herança</FieldLabel>
+                <FieldLabel for="character-heritage">Raça</FieldLabel>
                 <Select v-model="characterForm.heritage">
                   <SelectTrigger id="character-heritage"
-                    ><SelectValue placeholder="Selecione a herança" /></SelectTrigger
+                    ><SelectValue placeholder="Selecione a raça" /></SelectTrigger
                   >
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="Human">Humano</SelectItem>
-                      <SelectItem value="Fey">Feérico</SelectItem>
-                      <SelectItem value="Dwarf">Anão</SelectItem>
-                      <SelectItem value="Goblin">Goblin</SelectItem>
+                      <SelectItem v-for="race in CHARACTER_RACES" :key="race" :value="race">{{
+                        race
+                      }}</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -365,12 +340,11 @@ function formatHeritage(heritage: string): string {
                   <TypographyTitle as="h2" size="lg" class="break-words">{{
                     selectedCharacter.name
                   }}</TypographyTitle><Badge variant="secondary">{{
-                    formatHeritage(selectedCharacter.heritage)
+                    selectedCharacter.heritage
                   }}</Badge>
                 </div>
                 <TypographyText size="sm" tone="muted"
-                  >Interpretado por {{ selectedCharacter.playerName }} ·
-                  {{ selectedCharacter.people }}</TypographyText
+                  >Interpretado por {{ selectedCharacter.playerName }}</TypographyText
                 >
               </div>
             </div>
@@ -448,11 +422,6 @@ function formatHeritage(heritage: string): string {
                         ><FieldLabel for="player">Jogador</FieldLabel><Input
                           id="player"
                           v-model="selectedCharacter.playerName"
-                        /></Field
-                      ><Field
-                        ><FieldLabel for="people">Povo</FieldLabel><Input
-                          id="people"
-                          v-model="selectedCharacter.people"
                         /></Field
                       ><Field
                         ><FieldLabel for="homeland">Pátria</FieldLabel><Input
@@ -561,8 +530,8 @@ function formatHeritage(heritage: string): string {
                   ><CardHeader
                     ><CardTitle>4. Traços</CardTitle
                     ><CardDescription
-                      >Adicione ou remova traços escolhidos ou adquiridos na
-                      campanha.</CardDescription
+                      >Adicione ou remova traços escolhidos ou adquiridos pelo
+                      personagem.</CardDescription
                     ></CardHeader
                   ><CardContent class="flex flex-col gap-5"
                     ><form
@@ -691,19 +660,18 @@ function formatHeritage(heritage: string): string {
             <TabsContent value="heritage"
               ><Card class="border-border/70 bg-background/30"
                 ><CardHeader
-                  ><CardTitle>8. Herança</CardTitle
-                  ><CardDescription>Ancestralidade e PV máximo.</CardDescription></CardHeader
+                  ><CardTitle>8. Raça</CardTitle
+                  ><CardDescription>Raça e PV máximo.</CardDescription></CardHeader
                 ><CardContent
                   ><FieldGroup class="grid grid-cols-1 gap-4 sm:grid-cols-2"
                     ><Field
-                      ><FieldLabel for="heritage">Herança</FieldLabel
+                      ><FieldLabel for="heritage">Raça</FieldLabel
                       ><Select v-model="selectedCharacter.heritage"
                         ><SelectTrigger id="heritage"><SelectValue /></SelectTrigger
                         ><SelectContent
-                          ><SelectItem value="Human">Humano</SelectItem
-                          ><SelectItem value="Fey">Feérico</SelectItem
-                          ><SelectItem value="Dwarf">Anão</SelectItem
-                          ><SelectItem value="Goblin">Goblin</SelectItem></SelectContent
+                          ><SelectItem v-for="race in CHARACTER_RACES" :key="race" :value="race">{{
+                            race
+                          }}</SelectItem></SelectContent
                         ></Select
                       ></Field
                     ><Field

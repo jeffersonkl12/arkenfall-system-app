@@ -14,6 +14,11 @@ Formato de cada entrada (mais recente no topo):
 
 ---
 
+## Campo da ficha editável na UI, mas sem coluna no banco
+
+- **Status:** Resolvido
+- **Descrição:** "Equipado" (armas) não era salvo: a tela editava `equippedWeapons`, mas a tabela `characters` não tinha coluna e o service recriava espaços vazios a cada leitura. Sem erro, só perda silenciosa de dados.
+- **Resolução:** ao criar um campo editável, confirme que ele existe em `supabase/migrations`, em `database.types.ts` e nos dois sentidos do service (`toCharacter` e `toCharacterRow`). Armas ficam em `equipped_weapons jsonb`, validado em `toEquippedWeapons`. A migration precisa ser aplicada no Supabase.
 ## Biome rejeita line endings do template no Windows
 
 - **Status:** Resolvido

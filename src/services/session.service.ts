@@ -1,8 +1,8 @@
 import { supabase } from '@boot/supabase.boot'
 import type { Tables } from '@typings/database.types'
-import type { CampaignSession, NewSessionData } from '@typings/session.types'
+import type { NewSessionData, Session } from '@typings/session.types'
 
-function toCampaignSession(row: Tables<'sessions'>): CampaignSession {
+function toSession(row: Tables<'sessions'>): Session {
   return {
     id: row.id,
     title: row.title,
@@ -11,14 +11,14 @@ function toCampaignSession(row: Tables<'sessions'>): CampaignSession {
   }
 }
 
-export async function fetchSessions(): Promise<CampaignSession[]> {
+export async function fetchSessions(): Promise<Session[]> {
   const { data, error } = await supabase
     .from('sessions')
     .select('*')
     .order('created_at', { ascending: false })
 
   if (error) throw error
-  return data.map(toCampaignSession)
+  return data.map(toSession)
 }
 
 // The database completes the previously active session when a new one is created.

@@ -5,7 +5,7 @@ export interface NewSessionData {
 
 export type SessionStatus = 'active' | 'completed'
 
-export interface CampaignSession extends NewSessionData {
+export interface Session extends NewSessionData {
   id: string
   status: SessionStatus
 }

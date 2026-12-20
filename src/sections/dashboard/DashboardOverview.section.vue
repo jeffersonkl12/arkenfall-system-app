@@ -72,11 +72,11 @@ const stats = computed<StatCard[]>(() => {
     <div class="flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
       <div class="flex flex-col gap-2">
         <Badge variant="outline" class="w-fit border-primary/30 bg-primary/10 text-primary"
-          >Auditoria da campanha</Badge
+          >Painel</Badge
         >
-        <TypographyTitle as="h1" size="xl">Boa noite, Eleanor.</TypographyTitle>
+        <TypographyTitle as="h1" size="xl">Visão geral</TypographyTitle>
         <TypographySubtitle size="lg"
-          >Mantenha a mesa pronta. Veja o estado do seu mundo em um só olhar.</TypographySubtitle
+          >Mantenha a mesa pronta. Veja o estado do mundo em um só olhar.</TypographySubtitle
         >
       </div>
     </div>
@@ -163,7 +163,7 @@ const stats = computed<StatCard[]>(() => {
       </Card>
       <div class="flex items-center gap-3 rounded-xl border border-border/70 bg-card/70 p-4">
         <CheckCircle2 class="text-accent-foreground" /><TypographyText size="sm"
-          >Os dados desta tela vêm direto do banco da campanha.</TypographyText
+          >Os dados desta tela vêm direto do banco de dados.</TypographyText
         >
       </div>
     </template>

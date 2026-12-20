@@ -157,8 +157,8 @@ function formatPlaceStatus(status: Place['status']): string {
           >Atlas do mundo</Badge
         ><TypographyTitle as="h1" size="xl">Lugares e pontos de interesse</TypographyTitle
         ><TypographySubtitle size="lg"
-          >Mantenha lugares, rotas de viagem e descobertas pendentes conectados à
-          campanha.</TypographySubtitle
+          >Mantenha lugares, rotas de viagem e descobertas pendentes organizados em um só
+          lugar.</TypographySubtitle
         >
       </div>
       <Button @click="openCreate"><Plus data-icon="inline-start" />Adicionar lugar</Button>
@@ -170,7 +170,7 @@ function formatPlaceStatus(status: Place['status']): string {
               {{
                 editingPlace
                   ? 'Atualize as informações deste lugar.'
-                  : 'Crie um lugar, marco ou ponto de interesse para o atlas da campanha.'
+                  : 'Crie um lugar, marco ou ponto de interesse para o atlas.'
               }}
             </DialogDescription>
           </DialogHeader>
@@ -201,7 +201,7 @@ function formatPlaceStatus(status: Place['status']): string {
                 id="place-description"
                 v-model="placeForm.description"
                 required
-                placeholder="O que torna este lugar importante para a campanha?"
+                placeholder="O que torna este lugar importante?"
               />
             </Field>
             <FieldGroup class="grid gap-4 sm:grid-cols-2">
@@ -274,7 +274,7 @@ function formatPlaceStatus(status: Place['status']): string {
       <Empty v-else-if="!places.length" class="border border-dashed border-border/70">
         <EmptyHeader>
           <EmptyTitle>Nenhum lugar registrado</EmptyTitle>
-          <EmptyDescription>Adicione um lugar para começar o atlas da campanha.</EmptyDescription>
+          <EmptyDescription>Adicione um lugar para começar o atlas.</EmptyDescription>
         </EmptyHeader>
       </Empty>
       <div v-else class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">

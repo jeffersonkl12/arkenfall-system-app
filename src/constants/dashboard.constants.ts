@@ -12,7 +12,7 @@ import type { DashboardNavigationItem } from '@typings/dashboard.types'
 export const dashboardNavigation: DashboardNavigationItem[] = [
   {
     label: 'Visão geral',
-    description: 'Auditoria da campanha',
+    description: 'Resumo geral',
     value: 'overview',
     icon: LayoutDashboard,
   },
@@ -27,18 +27,13 @@ export const dashboardNavigation: DashboardNavigationItem[] = [
   { label: 'Fichas', description: 'Grupo e personagens', value: 'players', icon: ScrollText },
 ]
 
-export const campaignMeta = {
-  name: 'Cinzas da Lua',
-  chapter: 'Capítulo III · A Coroa Oca',
-}
-
 export const DEFAULT_CHARACTER_MAX_HP = 14
 export const EQUIPPED_WEAPON_SLOTS = 3
 export const EMPTY_WEAPON_NAME = 'Espaço vazio'
 
 export const playerSheetTabs = [
   { label: 'Personagem', value: 'character', icon: BookOpen },
-  { label: 'Herança', value: 'heritage', icon: ScrollText },
+  { label: 'Raça', value: 'heritage', icon: ScrollText },
   { label: 'Anotações', value: 'notes', icon: NotebookPen },
 ] as const
 

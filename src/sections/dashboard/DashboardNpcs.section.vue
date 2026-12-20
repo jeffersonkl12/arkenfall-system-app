@@ -128,7 +128,7 @@ function formatNpcStatus(status: Npc['status']): string {
           <DialogHeader>
             <DialogTitle>Adicionar NPC</DialogTitle>
             <DialogDescription>
-              Registre uma pessoa, criatura ou contato importante para a campanha.
+              Registre uma pessoa, criatura ou contato importante.
             </DialogDescription>
           </DialogHeader>
           <form class="flex flex-col gap-6" @submit.prevent="submitNpc">
@@ -206,7 +206,7 @@ function formatNpcStatus(status: Npc['status']): string {
     <div class="flex flex-col gap-4">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <TypographyTitle as="h2" size="md">Todos os contatos da campanha</TypographyTitle
+          <TypographyTitle as="h2" size="md">Todos os contatos</TypographyTitle
           ><TypographyText size="sm" tone="muted">Busque NPCs, aliados e ameaças.</TypographyText>
         </div>
         <div class="relative w-full sm:w-72">
@@ -231,7 +231,7 @@ function formatNpcStatus(status: Npc['status']): string {
       <Empty v-else-if="!npcs.length" class="border border-dashed border-border/70">
         <EmptyHeader>
           <EmptyTitle>Nenhum NPC registrado</EmptyTitle>
-          <EmptyDescription>Adicione um NPC para começar o diretório da campanha.</EmptyDescription>
+          <EmptyDescription>Adicione um NPC para começar o diretório.</EmptyDescription>
         </EmptyHeader>
       </Empty>
       <div v-else class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

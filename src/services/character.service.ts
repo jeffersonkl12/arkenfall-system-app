@@ -1,7 +1,7 @@
 import { supabase } from '@boot/supabase.boot'
 import { EMPTY_WEAPON_NAME, EQUIPPED_WEAPON_SLOTS } from '@constants/dashboard.constants'
 import type { InventoryItem, NewCharacterData, PlayerCharacter } from '@typings/dashboard.types'
-import type { Tables, TablesInsert } from '@typings/database.types'
+import type { Json, Tables, TablesInsert } from '@typings/database.types'
 import { createInitials } from '@utils/text.utils'
 
 type CharacterRow = Tables<'characters'> & { inventory_items: Tables<'inventory_items'>[] }
@@ -12,12 +12,29 @@ export function toInventoryItem(row: Tables<'inventory_items'>): InventoryItem {
   return { id: row.id, name: row.name, slots: row.slots, durability: row.durability }
 }
 
-// The database has no equipped weapons yet, so every sheet starts with empty slots.
-function createEmptyWeaponSlots(): PlayerCharacter['equippedWeapons'] {
-  return Array.from({ length: EQUIPPED_WEAPON_SLOTS }, () => ({
-    name: EMPTY_WEAPON_NAME,
-    category: 'Light' as const,
-  }))
+type EquippedWeapon = PlayerCharacter['equippedWeapons'][number]
+
+function createEmptyWeapon(): EquippedWeapon {
+  return { name: EMPTY_WEAPON_NAME, category: 'Light' }
+}
+
+function isEquippedWeapon(value: Json | undefined): value is EquippedWeapon {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+
+  return (
+    typeof value.name === 'string' &&
+    (value.category === 'Light' || value.category === 'Heavy' || value.category === 'Ranged')
+  )
+}
+
+// Always returns every slot, so sheets saved before this column existed still render all of them.
+function toEquippedWeapons(value: Json): PlayerCharacter['equippedWeapons'] {
+  const saved = Array.isArray(value) ? value : []
+
+  return Array.from({ length: EQUIPPED_WEAPON_SLOTS }, (_, index) => {
+    const weapon = saved[index]
+    return isEquippedWeapon(weapon) ? weapon : createEmptyWeapon()
+  })
 }
 
 function toCharacter(row: CharacterRow): PlayerCharacter {
@@ -25,7 +42,6 @@ function toCharacter(row: CharacterRow): PlayerCharacter {
     id: row.id,
     name: row.name,
     playerName: row.player_name,
-    people: row.people,
     homeland: row.homeland,
     age: row.age,
     eyes: row.eyes,
@@ -48,7 +64,7 @@ function toCharacter(row: CharacterRow): PlayerCharacter {
       heavy: row.proficiency_heavy,
       ranged: row.proficiency_ranged,
     },
-    equippedWeapons: createEmptyWeaponSlots(),
+    equippedWeapons: toEquippedWeapons(row.equipped_weapons),
     imageUrl: row.image_url ?? '',
     initials: createInitials(row.name),
   }
@@ -67,7 +83,6 @@ function toCharacterRow(character: PlayerCharacter): TablesInsert<'characters'> 
   return {
     name: character.name,
     player_name: character.playerName,
-    people: character.people,
     homeland: character.homeland,
     age: character.age,
     eyes: character.eyes,
@@ -82,6 +97,7 @@ function toCharacterRow(character: PlayerCharacter): TablesInsert<'characters'> 
     experience_spent: toNonNegativeInteger(character.experienceSpent),
     traits: character.traits,
     mastered_weapons: character.masteredWeapons,
+    equipped_weapons: character.equippedWeapons,
     wearing: character.wearing,
     armor: toNonNegativeInteger(character.armor),
     proficiency_light: character.weaponProficiencies.light,
@@ -115,7 +131,6 @@ export async function createCharacter(data: NewCharacterData): Promise<string> {
     .insert({
       name: data.name,
       player_name: data.playerName,
-      people: data.people,
       homeland: data.homeland,
       age: data.age,
       heritage: data.heritage,

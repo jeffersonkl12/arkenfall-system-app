@@ -11,14 +11,14 @@ import {
 import { Field, FieldGroup, FieldLabel } from '@components/ui/field'
 import { Input } from '@components/ui/input'
 import { Textarea } from '@components/ui/textarea'
-import type { CampaignSession, NewSessionData } from '@typings/session.types'
+import type { NewSessionData, Session } from '@typings/session.types'
 import { reactive, watch } from 'vue'
 
 const props = withDefaults(
   defineProps<{
     open: boolean
     mode?: 'create' | 'edit'
-    session?: CampaignSession
+    session?: Session
     submitting?: boolean
   }>(),
   { mode: 'create', submitting: false },
@@ -38,7 +38,7 @@ function resetForm(): void {
   sessionForm.description = ''
 }
 
-function populateForm(session: CampaignSession | undefined): void {
+function populateForm(session: Session | undefined): void {
   if (!session) {
     resetForm()
     return
@@ -102,7 +102,7 @@ watch(
               id="session-description"
               v-model="sessionForm.description"
               required
-              placeholder="Resumo curto do que esta sessão representa na campanha..."
+              placeholder="Resumo curto do que acontece nesta sessão..."
               rows="5"
             />
           </Field>

@@ -22,7 +22,6 @@ export interface PlayerCharacter {
   id: string
   name: string
   playerName: string
-  people: string
   homeland: string
   age: string
   eyes: string
@@ -49,7 +48,6 @@ export interface PlayerCharacter {
 export interface NewCharacterData {
   name: string
   playerName: string
-  people: string
   homeland: string
   age: string
   heritage: string
@@ -94,7 +92,7 @@ export interface PartyMember {
   initials: string
 }
 
-export interface CampaignOverview {
+export interface Overview {
   sessions: { total: number; recent: number; activeTitle?: string }
   places: { total: number; recent: number; explored: number }
   npcs: { total: number; recent: number; allies: number; threats: number }

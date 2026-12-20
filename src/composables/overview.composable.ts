@@ -1,10 +1,10 @@
 import { fetchOverview } from '@services/overview.service'
-import type { CampaignOverview } from '@typings/dashboard.types'
+import type { Overview } from '@typings/dashboard.types'
 import type { LoadStatus } from '@typings/load.types'
 import { computed, onMounted, ref } from 'vue'
 
 export function useOverview() {
-  const overview = ref<CampaignOverview>()
+  const overview = ref<Overview>()
   const loadStatus = ref<LoadStatus>('idle')
 
   const isLoading = computed(() => loadStatus.value === 'idle' || loadStatus.value === 'loading')

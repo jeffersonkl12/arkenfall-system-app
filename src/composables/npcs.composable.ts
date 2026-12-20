@@ -10,10 +10,14 @@ export function useNpcs() {
   const isLoading = computed(() => loadStatus.value === 'idle' || loadStatus.value === 'loading')
   const hasLoadError = computed(() => loadStatus.value === 'error')
 
+  async function refreshNpcs(): Promise<void> {
+    npcs.value = await fetchNpcs()
+  }
+
   async function loadNpcs(): Promise<void> {
     loadStatus.value = 'loading'
     try {
-      npcs.value = await fetchNpcs()
+      await refreshNpcs()
       loadStatus.value = 'loaded'
     } catch {
       loadStatus.value = 'error'
@@ -22,7 +26,7 @@ export function useNpcs() {
 
   async function addNpc(data: NewNpcData): Promise<void> {
     await createNpc(data)
-    npcs.value = await fetchNpcs()
+    await refreshNpcs()
   }
 
   onMounted(loadNpcs)

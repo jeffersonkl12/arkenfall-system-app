@@ -1,6 +1,6 @@
 import { supabase } from '@boot/supabase.boot'
 import { MS_PER_DAY, RECENT_DAYS } from '@constants/dashboard.constants'
-import type { CampaignOverview, PartyMember } from '@typings/dashboard.types'
+import type { Overview, PartyMember } from '@typings/dashboard.types'
 import type { Tables } from '@typings/database.types'
 import { createInitials } from '@utils/text.utils'
 
@@ -35,7 +35,7 @@ function calculatePartyHealthPercent(party: PartyMember[]): number | null {
 }
 
 // The tables are small, so the counts are computed here from a few light queries.
-export async function fetchOverview(): Promise<CampaignOverview> {
+export async function fetchOverview(): Promise<Overview> {
   const [sessions, places, npcs, characters] = await Promise.all([
     supabase.from('sessions').select('title, status, created_at'),
     supabase.from('places').select('status, created_at'),

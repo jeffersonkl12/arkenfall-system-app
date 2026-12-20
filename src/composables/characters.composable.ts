@@ -1,13 +1,7 @@
 import { DEFAULT_CHARACTER_MAX_HP } from '@constants/dashboard.constants'
-import {
-  createCharacter,
-  fetchCharacter,
-  fetchCharacters,
-  updateCharacter,
-} from '@services/character.service'
+import { createCharacter, fetchCharacters, updateCharacter } from '@services/character.service'
 import { useCharacterStore } from '@stores/character.store'
 import type { NewCharacterData } from '@typings/dashboard.types'
-import { createInitials } from '@utils/text.utils'
 import { storeToRefs } from 'pinia'
 import { computed, onMounted } from 'vue'
 
@@ -24,11 +18,22 @@ export function useCharacters() {
       : 0,
   )
 
+  async function refreshCharacters(): Promise<void> {
+    const previousSelectedId = selectedCharacterId.value
+    const nextCharacters = await fetchCharacters()
+
+    characters.value = nextCharacters
+    selectedCharacterId.value = nextCharacters.some(
+      (character) => character.id === previousSelectedId,
+    )
+      ? previousSelectedId
+      : nextCharacters[0]?.id
+  }
+
   async function loadCharacters(): Promise<void> {
     loadStatus.value = 'loading'
     try {
-      characters.value = await fetchCharacters()
-      if (!selectedCharacter.value) selectedCharacterId.value = characters.value[0]?.id
+      await refreshCharacters()
       loadStatus.value = 'loaded'
     } catch {
       loadStatus.value = 'error'
@@ -39,10 +44,9 @@ export function useCharacters() {
     selectedCharacterId.value = id
   }
 
-  // Only the new sheet is fetched, so edits not saved yet on the other sheets are kept.
   async function addCharacter(data: NewCharacterData): Promise<void> {
     const id = await createCharacter(data)
-    characters.value = [...characters.value, await fetchCharacter(id)]
+    await refreshCharacters()
     selectedCharacterId.value = id
   }
 
@@ -50,8 +54,10 @@ export function useCharacters() {
     const character = selectedCharacter.value
     if (!character) return
 
+    const characterId = character.id
     await updateCharacter(character)
-    character.initials = createInitials(character.name)
+    await refreshCharacters()
+    selectedCharacterId.value = characterId
   }
 
   function addTrait(trait: string): void {

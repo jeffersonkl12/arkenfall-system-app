@@ -14,6 +14,7 @@ export type Database = {
           armor: number
           belief: string
           current_hp: number
+          equipped_weapons: Json
           experience_spent: number
           experience_total: number
           eyes: string
@@ -27,7 +28,6 @@ export type Database = {
           max_hp: number
           name: string
           notes: string
-          people: string
           player_name: string
           proficiency_heavy: boolean
           proficiency_light: boolean
@@ -41,6 +41,7 @@ export type Database = {
           armor?: number
           belief?: string
           current_hp?: number
+          equipped_weapons?: Json
           experience_spent?: number
           experience_total?: number
           eyes?: string
@@ -54,7 +55,6 @@ export type Database = {
           max_hp?: number
           name: string
           notes?: string
-          people?: string
           player_name?: string
           proficiency_heavy?: boolean
           proficiency_light?: boolean
@@ -67,6 +67,7 @@ export type Database = {
           armor?: number
           belief?: string
           current_hp?: number
+          equipped_weapons?: Json
           experience_spent?: number
           experience_total?: number
           eyes?: string
@@ -80,7 +81,6 @@ export type Database = {
           max_hp?: number
           name?: string
           notes?: string
-          people?: string
           player_name?: string
           proficiency_heavy?: boolean
           proficiency_light?: boolean
